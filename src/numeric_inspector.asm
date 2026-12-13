@@ -31,6 +31,34 @@ global main
 main:
     mov rbp, rsp
     movzx rax, byte [byte_value]
-    mov [stored_byte], rax
+    movzx rbx, word [word_value]
+    mov   ecx, [dword_value]
+    mov   rdx, [qword_value]
+    mov   r8,  [first_number]
+    mov   r9,  [second_number]
+        mov [stored_byte],   rax
+    mov [stored_word],   rbx
+    mov [stored_dword],  rcx
+    mov [stored_qword],  rdx
+    mov [stored_first],  r8
+    mov [stored_second], r9
+
+    cmp rax, [stored_byte]
+    jne verify_failed
+    cmp rbx, [stored_word]
+    jne verify_failed
+    cmp rcx, [stored_dword]
+    jne verify_failed
+    cmp rdx, [stored_qword]
+    jne verify_failed
+    cmp r8,  [stored_first]
+    jne verify_failed
+    cmp r9,  [stored_second]
+    jne verify_failed
+    mov qword [verify_flag], 1
+    jmp verify_done
+verify_failed:
+    mov qword [verify_flag], 0
+verify_done:
     xor eax, eax
     ret

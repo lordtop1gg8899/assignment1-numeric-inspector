@@ -60,5 +60,30 @@ main:
 verify_failed:
     mov qword [verify_flag], 0
 verify_done:
+    mov rax, [first_number]
+    add rax, [second_number]
+    mov [result_add], rax
+
+    mov rax, [first_number]
+    sub rax, [second_number]
+    mov [result_sub], rax
+
+    mov  rax, [first_number]
+    imul rax, [second_number]
+    mov  [result_mul], rax
+
+    mov rax, [first_number]
+    xor rdx, rdx
+    mov rcx, [second_number]
+    div rcx
+    mov [result_quotient],  rax
+    mov [result_remainder], rdx
+
+    mov rax, [signed_number]
+    add rax, [second_number]
+    mov [result_signed], rax
+
+    imul r10, [second_number], MULTIPLIER
+    mov  [result_scaled], r10
     xor eax, eax
     ret
